@@ -1,0 +1,3 @@
+curl -kS -i -H "Cookie: SESSION=1a182fe4-803a-4d15-a5e8-91b0de03b573" -H "Content-Type: application/json" \
+  -X POST -d '{"id":9101,"from":"EUR","to":"USD","conversionMultiple":0.9}' \
+  "https://legendary-space-sniffle-p675gjrpg7926g4r-8765.app.github.dev/currency-exchange/currency-exchange"
