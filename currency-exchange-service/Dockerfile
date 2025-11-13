@@ -8,7 +8,7 @@ COPY .mvn .mvn
 #copiar o arquivo com as dependências
 COPY pom.xml .
 #fazer download de todas dependências sem gerar o JAR final
-RUN ./mvnw dependency:go-offline
+RUN chmod +x mvnw && ./mvnw dependency:go-offline
 #copiar os arquivos-fonte
 COPY src src
 #realizar o build da aplicação sem executar os testes
