@@ -1,3 +1,52 @@
-curl -kS -i -H "Cookie: SESSION=1a182fe4-803a-4d15-a5e8-91b0de03b573" -H "Content-Type: application/json" \
-  -X POST -d '{"id":9101,"from":"EUR","to":"USD","conversionMultiple":0.9}' \
-  "https://legendary-space-sniffle-p675gjrpg7926g4r-8765.app.github.dev/currency-exchange/currency-exchange"
+GENERIC:
+https://legendary-space-sniffle-p675gjrpg7926g4r-8765.app.github.dev/convert/from/USD/to/INR/quantity/10
+
+GET example:
+fetch('https://legendary-space-sniffle-p675gjrpg7926g4r-8765.app.github.dev/convert/from/USD/to/INR/quantity/10', {
+  method: 'GET',
+  credentials: 'include'
+})
+.then(async res => {
+  console.log('status', res.status);
+  const text = await res.text();
+  console.log(text);
+})
+.catch(console.error);
+
+POST exemplo:
+fetch('https://legendary-space-sniffle-p675gjrpg7926g4r-8765.app.github.dev/currency-exchange/currency-exchange', {
+  method: 'POST',
+  credentials: 'include',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ id: 9102, from: 'EUR', to: 'USD', conversionMultiple: 0.9 })
+})
+.then(async res => {
+  console.log('status', res.status);
+  try { console.log(await res.json()); } catch(e){ console.log(await res.text()); }
+})
+.catch(console.error);
+
+POST UPDATE exemplo:
+(async () => {
+  const GATEWAY = 'https://legendary-space-sniffle-p675gjrpg7926g4r-8765.app.github.dev';
+  const idToUpdate = 9101;
+  const url = `${GATEWAY}/currency-exchange/currency-exchange/${idToUpdate}`;
+  const payload = { id: idToUpdate, from: 'EUR', to: 'USD', conversionMultiple: 0.8 };
+  try {
+    const res = await fetch(url, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    console.log('Caso 4 - status', res.status, res.statusText);
+    const ct = res.headers.get('content-type') || '';
+    if (ct.includes('application/json')) {
+      console.log('body', await res.json());
+    } else {
+      console.log('body', await res.text());
+    }
+  } catch (err) {
+    console.error('Caso 4 - erro', err);
+  }
+})();

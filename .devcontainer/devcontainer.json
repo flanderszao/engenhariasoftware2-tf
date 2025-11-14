@@ -1,29 +1,29 @@
 {
-  "name": "EngenhariaSoftware2 TF DevContainer",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-
-  // Forward key service ports
-  "forwardPorts": [8765, 8100, 8000, 8120, 8761],
-
-  // Make forwarded ports public by default (Codespaces honors this)
-  "portsAttributes": {
-    "8765": { "label": "API Gateway", "visibility": "public", "onAutoForward": "openBrowser" },
-    "8100": { "label": "Currency Conversion", "visibility": "public" },
-    "8000": { "label": "Currency Exchange", "visibility": "public" },
-    "8120": { "label": "History Service", "visibility": "public" },
-    "8761": { "label": "Eureka Naming Server", "visibility": "public" }
-  },
-
-  // Optional VS Code customizations
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "editor.formatOnSave": true
-      },
-      "extensions": [
-        "vscjava.vscode-java-pack",
-        "eamodio.gitlens"
-      ]
-    }
-  }
+	"name": "Java",
+	"image": "mcr.microsoft.com/devcontainers/java:1-21-bullseye",
+	"features": {
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "none",
+			"installMaven": "true",
+			"installGradle": "false"
+		},
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+	},
+	// Configurar propriedades específicas de ferramenta.
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				// Extensão Java da Microsoft já está configurada por padrão na imagem.
+				//"vscjava.vscode-java-pack",
+				// Extensão Spring Boot.
+				"vmware.vscode-boot-dev-pack"
+			]
+		}
+	}
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	// "forwardPorts": [],
+	// Use 'postCreateCommand' to run commands after the container is created.
+	// "postCreateCommand": "java -version",
+	// Set `remoteUser` to `root` to connect as root instead. More info: https://aka.ms/vscode-remote/containers/non-root.
+	// "remoteUser": "root"
 }

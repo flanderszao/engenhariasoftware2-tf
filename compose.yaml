@@ -46,8 +46,7 @@ services:
       - naming-server
     environment:
       - eureka.client.serviceUrl.defaultZone=http://naming-server:8761/eureka
-      # PHASETWO_GATEWAY_CLIENT_SECRET should be set in a local .env or your environment; do NOT commit secrets
-      - PHASETWO_GATEWAY_CLIENT_SECRET=${PHASETWO_GATEWAY_CLIENT_SECRET}
+      - PHASETWO_GATEWAY_CLIENT_SECRET=r7QE1LqZ3RoquWWXpaK07JvYkwj6PDMB
   naming-server:
     build: naming-server
     image: nameserver

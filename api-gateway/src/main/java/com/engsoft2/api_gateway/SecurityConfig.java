@@ -13,7 +13,6 @@ import org.springframework.security.web.server.util.matcher.ServerWebExchangeMat
 @EnableReactiveMethodSecurity
 public class SecurityConfig {
 
-    // For /convert/**, return 404 when unauthenticated (per MVP requirement #2)
     @Bean
     @Order(1)
     public SecurityWebFilterChain convertChain(ServerHttpSecurity http) {
@@ -37,14 +36,10 @@ public class SecurityConfig {
     @Bean
     @Order(2)
     public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
-        // Enable OAuth2 Login (OIDC SSO) and JWT Resource Server validation.
         http
             .authorizeExchange(exchanges -> exchanges
-                // allow actuator and static endpoints
                 .pathMatchers("/actuator/**", "/actuator/*").permitAll()
-                // allow fallback and oauth2 callback endpoints
                 .pathMatchers("/fallback/**", "/login/**", "/error").permitAll()
-                // require authentication for everything else
                 .anyExchange().authenticated()
             )
             .oauth2Login()
